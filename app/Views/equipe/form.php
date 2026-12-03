@@ -1,0 +1,21 @@
+<?php use App\Core\Csrf; ?>
+<header class="cab-pag"><p class="sobre">Diretoria e administração</p><h1><?=e($titulo)?></h1>
+<p class="lead">Permissões verificadas no servidor. Perfis de cadetes são gerenciados em outra área.</p></header>
+<form class="card" method="post" action="<?=e(url('equipe.salvar'))?>" novalidate>
+<?=Csrf::campo()?><input type="hidden" name="id" value="<?= (int)($d['id']??0) ?>">
+<?php if($erros):?><div class="alerta alerta-erro" role="alert">Confira os campos destacados.</div><?php endif ?>
+<div class="form-grade">
+<label class="campo span2"><span>Nome completo *</span><input name="nome_completo" required maxlength="120" value="<?=e($d['nome_completo']??'')?>"><?php if(isset($erros['nome_completo'])):?><span class="erro-campo"><?=e($erros['nome_completo'])?></span><?php endif ?></label>
+<label class="campo"><span>Usuário *</span><input name="usuario" required maxlength="30" value="<?=e($d['usuario']??'')?>"><?php if(isset($erros['usuario'])):?><span class="erro-campo"><?=e($erros['usuario'])?></span><?php endif ?></label>
+<label class="campo"><span>E-mail *</span><input name="email" type="email" required maxlength="160" value="<?=e($d['email']??'')?>"><?php if(isset($erros['email'])):?><span class="erro-campo"><?=e($erros['email'])?></span><?php endif ?></label>
+<label class="campo"><span>Perfil *</span><select name="perfil">
+<?php foreach(array_intersect_key(['professor'=>'Professor','diretoria'=>'Diretoria','admin'=>'Administrador','funcionario'=>'Funcionário'], array_flip($perfis)) as $p=>$nome):?>
+<option value="<?=e($p)?>" <?= ($d['perfil']??'professor')===$p?'selected':'' ?>><?=e($nome)?></option><?php endforeach ?></select><?php if(isset($erros['perfil'])):?><span class="erro-campo"><?=e($erros['perfil'])?></span><?php endif ?></label>
+<label class="campo"><span>Cargo institucional *</span><input name="cargo" maxlength="100" required value="<?=e($d['cargo']??'')?>" placeholder="Ex.: Assistente da Secretaria"><?php if(isset($erros['cargo'])):?><span class="erro-campo"><?=e($erros['cargo'])?></span><?php endif ?></label>
+<label class="campo"><span>Setor *</span><input name="setor" maxlength="100" required value="<?=e($d['setor']??'')?>" placeholder="Ex.: Secretaria Acadêmica"><?= erro_campo($erros, 'setor') ?></label>
+<label class="campo"><span>Categoria de vínculo *</span><select name="categoria"><?php foreach(['docente'=>'Docência','gestao'=>'Gestão','administrativo'=>'Administrativo','tecnico'=>'Técnico','servicos'=>'Serviços'] as $c=>$rotulo):?><option value="<?=e($c)?>" <?=($d['categoria']??'administrativo')===$c?'selected':''?>><?=e($rotulo)?></option><?php endforeach ?></select><?php if(isset($erros['categoria'])):?><span class="erro-campo"><?=e($erros['categoria'])?></span><?php endif ?></label>
+<label class="campo"><span>Escola vinculada</span><select name="escola_id"><option value="">Não vinculada</option><?php foreach($escolas as $es): ?><option value="<?= (int)$es['id'] ?>" <?= (int)($d['escola_id']??0)===(int)$es['id']?'selected':'' ?>><?=e($es['nome'])?></option><?php endforeach ?></select><?= erro_campo($erros, 'escola_id') ?></label>
+<label class="campo"><span>Situação</span><select name="situacao"><?php foreach(['pendente','ativo','suspenso','inativo'] as $s): ?><option value="<?=e($s)?>" <?= ($d['situacao']??'ativo')===$s?'selected':'' ?>><?=e(ucfirst($s))?></option><?php endforeach ?></select><?php if(isset($erros['situacao'])):?><span class="erro-campo"><?=e($erros['situacao'])?></span><?php endif ?></label>
+<label class="campo"><span>Senha <?= $novo?'*':'(em branco para manter)' ?></span><input type="password" name="senha" <?= $novo?'required':'' ?> autocomplete="new-password"><?= erro_campo($erros, 'senha') ?><small class="dica"><?= e('Admin e Diretoria: 8 caracteres, 1 maiúscula e 1 número. Outros perfis: ' . \App\Services\PoliticaSenha::resumo()) ?></small></label>
+<label class="campo"><span>Confirmar senha <?= $novo?'*':'' ?></span><input type="password" name="senha_confirmacao" <?= $novo?'required':'' ?> autocomplete="new-password"><?= erro_campo($erros, 'senha_confirmacao') ?></label>
+</div><div class="botoes"><button class="cta cta-pri" type="submit">Salvar integrante</button><a class="cta cta-sec" href="<?=e(url('equipe'))?>">Cancelar</a></div></form>

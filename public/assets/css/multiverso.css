@@ -1,0 +1,154 @@
+/* =======================================================================
+   FPIM | Identidade MULTIVERSO — camada visual NÃO destrutiva
+   Inspiração: vídeo fornecido (profundidade, cintilação, luzes, movimento).
+   Escopo: preservar a Terra WebGL, a megaestação e o layout aprovado.
+   Performance: apenas transform/opacity; sem dependências externas.
+   Acessibilidade: todos os efeitos respeitam prefers-reduced-motion.
+   ======================================================================= */
+
+/* Rastros orbitais. Camada puramente decorativa; nunca captura cliques. */
+.hero .multiverso-fx {
+  position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  --fx-x:0px;--fx-y:0px;opacity:.88;
+  transform:translate3d(var(--fx-x),var(--fx-y),0);
+  transition:transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.hero .fx-orbita {
+  position:absolute;display:block;aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(114,221,255,.24);
+  box-shadow:0 0 1px rgba(160,231,255,.68),0 0 16px rgba(60,150,255,.19),inset 0 0 24px rgba(60,150,255,.10);
+  background:conic-gradient(from 50deg, transparent 0 42%,rgba(85,217,255,.18) 49%,transparent 57% 82%,rgba(168,99,255,.19) 92%,transparent 100%);
+  mask-image:radial-gradient(closest-side,transparent 95%,#000 99%,#000 101%);
+  animation:fpim-orbitar 24s linear infinite;
+}
+.hero .fx-um{width:clamp(190px,37vw,590px);right:14%;top:-48%;transform:rotateX(48deg) rotate(18deg)}
+.hero .fx-dois{width:clamp(170px,30vw,480px);right:6%;top:4%;animation-duration:37s;animation-direction:reverse;border-color:rgba(157,110,255,.2)}
+.hero .fx-centelha{
+ position:absolute;display:block;width:3px;height:3px;border-radius:50%;left:63%;top:28%;
+ background:#dcf8ff;box-shadow:0 0 7px 3px rgba(79,198,255,.76),0 0 22px 10px rgba(101,89,255,.22);
+ animation:fpim-centelha 7s ease-in-out infinite alternate;
+}
+.hero .fx-segunda{left:85%;top:56%;animation-delay:-2.6s;animation-duration:9s}
+.hero .fx-terceira{left:49%;top:49%;animation-delay:-4.2s;animation-duration:11s}
+@keyframes fpim-orbitar{from{rotate:0deg}to{rotate:360deg}}
+@keyframes fpim-centelha{0%,100%{opacity:.20;scale:.75}50%{opacity:1;scale:1.75}}
+
+
+/* Trânsito orbital: pequenos rastros que surgem e desaparecem na profundidade.
+   São elementos CSS, não novas texturas/efeitos caros sobre o WebGL existente. */
+.hero .fx-rastro {
+  position:absolute;display:block;left:55%;top:36%;
+  width:clamp(65px,10vw,140px);height:2px;border-radius:99px;
+  transform:rotate(-27deg) translateX(-90px) scaleX(.28);
+  transform-origin:100% 50%;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(58,199,255,.05) 15%,rgba(129,229,255,.72) 90%,#ecfaff);
+  box-shadow:0 0 10px rgba(55,157,255,.75),0 0 24px rgba(78,99,241,.32);
+  animation:fpim-transito 14s ease-in-out infinite;
+}
+.hero .fx-rastro-b {left:74%;top:64%;animation-delay:-5s;animation-duration:18s;rotate:13deg}
+.hero .fx-rastro-c {left:38%;top:19%;animation-delay:-9s;animation-duration:22s;rotate:-22deg;width:88px}
+.hero .fx-rastro-d {left:85%;top:22%;animation-delay:-3s;animation-duration:26s;rotate:18deg;width:68px}
+@keyframes fpim-transito {
+  0%,54%,100% {opacity:0;transform:rotate(-27deg) translateX(-90px) scaleX(.28)}
+  57% {opacity:.2}
+  64% {opacity:.86;transform:rotate(-27deg) translateX(65px) scaleX(1)}
+  72% {opacity:0;transform:rotate(-27deg) translateX(170px) scaleX(.55)}
+}
+
+/* O botão existente "Pausar animações" também controla ESTA camada.
+   Não alteramos o tempo de rotação da Terra ou da megaestação. */
+html.fpim-mov-pausado .multiverso-fx *,
+html.fpim-mov-pausado .hero-id,
+html.fpim-mov-pausado .hero-lema,
+html.fpim-mov-pausado .hero-ctas {animation-play-state:paused!important}
+html.fpim-mov-pausado .fpim-passagem {display:none!important}
+
+/* Entrada editorial do hero: visível e deliberada, sem alterar seu posicionamento. */
+@media (prefers-reduced-motion: no-preference) {
+  .rota-inicio .hero .hero-id{animation:fpim-chegada .95s ease both}
+  .rota-inicio .hero .hero-lema{animation:fpim-chegada 1.05s .16s ease both}
+  .rota-inicio .hero .hero-ctas{animation:fpim-chegada 1.05s .32s ease both}
+  @keyframes fpim-chegada{from{opacity:0;filter:blur(5px);translate:0 12px}to{opacity:1;filter:blur(0);translate:0 0}}
+  .fx-on .portal-reveal,.fx-on .pag-painel .portal-reveal{opacity:0;transform:translate3d(0,17px,0);transition:opacity .72s ease,transform .72s cubic-bezier(.2,.7,.2,1)}
+  .fx-on .portal-reveal.fx-visivel,.fx-on .pag-painel .portal-reveal.fx-visivel{opacity:1;transform:translateZ(0)}
+}
+
+/* Microinterações: acabamento futurista sem esconder informação. */
+.portal-catalogo>.card,.quiz-etapa,.pag-painel .stats>div{
+  position:relative;overflow:hidden;
+  transition:border-color .25s,box-shadow .3s,transform .32s;
+}
+.portal-catalogo>.card::before,.quiz-etapa::before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:linear-gradient(110deg,transparent 20%,rgba(137,207,255,.07) 48%,transparent 70%);
+ translate:-65% 0;transition:opacity .35s,translate .65s ease;
+}
+.portal-catalogo>.card:hover,.quiz-etapa:hover,.pag-painel .stats>div:hover{
+ border-color:rgba(104,220,255,.75);box-shadow:0 0 0 1px rgba(76,212,255,.15),0 16px 35px rgba(5,8,28,.42),0 0 28px rgba(63,123,253,.14);
+ transform:translateY(-3px);
+}
+.portal-catalogo>.card:hover::before,.quiz-etapa:hover::before{opacity:1;translate:70% 0}
+.cta-pri{position:relative;overflow:hidden}
+.cta-pri:after{content:"";position:absolute;inset:-3px;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 58%);transform:translateX(-170%);transition:transform 1s ease}
+.cta-pri:hover:after,.cta-pri:focus-visible:after{transform:translateX(170%)}
+
+/* Inscrição + teste de orientação */
+.portal-escolha-curso{margin-bottom:20px;border-color:rgba(100,220,255,.45);background:linear-gradient(135deg,rgba(43,48,115,.75),rgba(9,22,55,.8))}
+.portal-escolha-curso>p{max-width:70ch}.portal-escolha-curso .cta{margin:6px 0 22px;white-space:normal}
+.quiz-form{max-width:980px;margin:auto}.quiz-form .quiz-etapa{margin-bottom:20px;padding:22px}
+.quiz-etapa legend{font-family:var(--fonte-inst);font-weight:600;font-size:clamp(17px,2vw,22px);color:#e9f6ff;padding:5px 2px;max-width:100%}
+.quiz-numeral{color:var(--ciano);margin-right:10px;letter-spacing:.05em}
+.quiz-opcoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quiz-opcao{display:flex;align-items:center;gap:13px;min-height:64px;border:1px solid rgba(113,163,255,.33);border-radius:13px;padding:11px 15px;background:rgba(5,15,47,.46);cursor:pointer;transition:background .22s,border-color .22s}
+.quiz-opcao:has(input:checked){border-color:#67e6ff;background:rgba(67,160,255,.2);box-shadow:inset 0 0 18px rgba(99,200,255,.12)}
+.quiz-opcao input{width:19px;height:19px;accent-color:#80ceff;flex:none}
+.quiz-opcao:focus-within{outline:2px solid #b8edff;outline-offset:2px}
+.curso-card h2{font-size:clamp(17px,2vw,23px);margin:9px 0}
+.curso-card .curso-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.curso-card .botoes{flex-wrap:wrap}
+.curso-exclusao,.equipe-exclusao,.confirmar-exclusao{display:inline-flex}
+.diario-linha{display:grid;grid-template-columns:minmax(190px,2fr) repeat(3,minmax(90px,1fr)) auto;gap:10px;align-items:center;border-bottom:1px solid var(--borda2);padding:14px 0}
+.diario-linha>div:first-child{display:grid;gap:3px}.diario-linha small,.linha-academica small{display:block;color:var(--mut);line-height:1.5}
+.diario-linha .campo{margin:0}.diario-linha .cta{white-space:nowrap}
+.linha-academica{display:flex;flex-direction:column;gap:5px;border-bottom:1px solid var(--borda2);padding:12px 0}
+.linha-academica:last-child{border-bottom:0}
+.pag-painel .painel-nav{scrollbar-width:thin}
+.pag-painel textarea{width:100%;min-height:88px;resize:vertical;color:var(--txt);background:rgba(7,14,43,.9);border:1px solid var(--borda);border-radius:9px;padding:10px;font:inherit}
+.painel-main .card:has(>h2){padding:clamp(17px,2vw,28px)}
+.portal-acesso-ingresso{margin:24px 0;flex-wrap:wrap}.portal-acesso-ingresso .cta{white-space:normal}
+
+@media(max-width:900px){.diario-linha{grid-template-columns:repeat(3,minmax(0,1fr))}.diario-linha>div:first-child{grid-column:1/-1}}
+@media(max-width:620px){.quiz-opcoes{grid-template-columns:1fr}.diario-linha{grid-template-columns:1fr 1fr}.diario-linha>div:first-child{grid-column:1/-1}.diario-linha button{grid-column:1/-1}.hero .multiverso-fx{opacity:.34}.hero .fx-um{top:12%;right:-30%}.hero .fx-dois{display:none}}
+@media(prefers-reduced-motion:reduce){
+ .hero .multiverso-fx{display:none}
+ .portal-catalogo>.card,.quiz-etapa,.pag-painel .stats>div{transition:none!important;transform:none!important}
+ .cta-pri:after{display:none}
+ html{scroll-behavior:auto}
+}
+
+/* Portal de passagem entre realidades: efeito curto e não invasivo. */
+.fpim-passagem{
+ position:fixed;inset:0;z-index:40;opacity:0;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 48%,transparent 6%,rgba(72,220,255,.10) 14%,rgba(104,69,231,.21) 27%,transparent 54%);
+ transform:perspective(850px) rotateX(22deg) scale(.3);
+}
+.fpim-passagem::before,.fpim-passagem::after{
+ content:"";position:absolute;left:50%;top:50%;width:min(70vw,680px);aspect-ratio:1;
+ border:3px solid rgba(118,216,255,.43);border-radius:50%;
+ box-shadow:0 0 32px rgba(49,157,255,.25),inset 0 0 50px rgba(106,60,255,.17);
+ transform:translate(-50%,-50%) rotateX(62deg);
+}
+.fpim-passagem::after{width:min(48vw,470px);border-color:rgba(198,140,255,.4);rotate:35deg}
+@media(prefers-reduced-motion:no-preference){
+ .fpim-passagem.ativada{animation:fpim-salto .8s ease-out both}
+ @keyframes fpim-salto{
+  0%{opacity:0;transform:perspective(850px) rotateX(22deg) scale(.35)}
+  20%{opacity:.65}
+  55%{opacity:.40;transform:perspective(850px) rotateX(5deg) scale(1.2)}
+  100%{opacity:0;transform:perspective(850px) rotateX(0deg) scale(1.9)}
+ }
+}
+@media(prefers-reduced-motion:reduce){.fpim-passagem{display:none}}
+
+/* Pausa imediata: sem transição de paralaxe em andamento quando o usuário pausa. */
+html.fpim-mov-pausado .hero .multiverso-fx{transition:none}

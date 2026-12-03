@@ -1,0 +1,16 @@
+app/config/config.local.php
+storage/logs/*.log
+tests/**/saida*/
+tests/**/capturas/
+ferramentas/build/
+
+storage/backups/
+storage/*credenciais*
+.env
+*.sql.bak
+__pycache__/
+
+# Migração entre bancos: credenciais e JSON com hashes de senha
+app/config/mysql.import.local.php
+storage/backups/
+storage/private/

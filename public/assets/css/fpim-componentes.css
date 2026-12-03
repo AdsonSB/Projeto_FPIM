@@ -1,0 +1,128 @@
+/* ==========================================================================
+   FPIM · Componentes compartilhados (homepage + Campus Digital + login/cadastro)
+   Camadas do CSS do projeto:
+     fpim.css              tokens, base e layout aprovados da homepage (não alterar a composição)
+     fpim-componentes.css  ESTE arquivo: componentes usados em mais de um layout (prefixo fpim-)
+     painel.css            páginas internas do Campus Digital (CRUDs, dashboard, painéis)
+     login-portal.css      página de login (dois cards)
+     multiverso.css        efeitos da homepage
+   ========================================================================== */
+
+/* ---------- Sessão no topo: botão Sair e item "Dashboard Acadêmico" ---------- */
+.form-sair{margin:0;display:flex}
+.btn-sair{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid rgba(150,175,235,.55);background:rgba(8,14,40,.55);color:#e6edff;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn-sair:hover{border-color:var(--ciano)}
+.btn-sair:focus-visible{outline:2px solid var(--ciano);outline-offset:2px}
+.menu-dash{color:#9fe7ff}
+.menu-dash .ic{margin-right:6px}
+.menu-rotulo-curto{display:none}
+@media (max-width:1279.98px){.btn-sair{min-height:44px}}
+/* Barra horizontal estreita (1280–1599 px): rótulo curto para não empurrar os demais itens. */
+@media (min-width:1280px) and (max-width:1599.98px){
+  .menu-dash .menu-rotulo-longo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .menu-dash .menu-rotulo-curto{display:inline}
+}
+
+/* ---------- Homepage com sessão: atalho "Dashboard" e conta compacta nas ferramentas ---------- */
+@media (min-width:1280px){ .menu-lista>li.fpim-so-compacto{display:none} }
+.fpim-atalho-dash{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(98,212,255,.6);background:rgba(8,20,48,.6);color:#9fe7ff;font-weight:600;font-size:14.5px;white-space:nowrap}
+.fpim-atalho-dash:hover{border-color:#9fe7ff;color:#fff}
+.fpim-atalho-dash:focus-visible,.fpim-btn-conta:focus-visible{outline:2px solid var(--ciano);outline-offset:2px}
+.fpim-btn-conta{padding:0;width:44px;justify-content:center}
+.fpim-btn-conta span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:1279.98px){ .fpim-atalho-dash{display:none} }
+
+/* ==========================================================================
+   Brasão animado (partials/emblema.php). Geometria: fpim-emblema-geometria.css (gerado).
+   Parado = PNG original. Em movimento = camadas derivadas dos mesmos pixels.
+   ========================================================================== */
+/* :where() = especificidade zero: as classes já existentes do layout aprovado (.marca-brasao,
+   .hero-lockup{display:none} no desktop, etc.) continuam valendo sobre o componente. */
+:where(.fpim-emblema){position:relative;display:inline-block;vertical-align:middle;line-height:0;flex:none}
+.fpim-emblema>.fpim-em-original{display:block;width:100%;height:100%;object-fit:contain}
+.fpim-em-anim{position:absolute;left:0;top:50%;width:100%;aspect-ratio:var(--em-proporcao);transform:translateY(-50%);visibility:hidden;pointer-events:none;isolation:isolate}
+/* Caixa de tamanho fixo (navbar, login): a imagem fica "contida" — as camadas ocupam exatamente
+   o mesmo retângulo que o object-fit:contain dá ao PNG original, seja limitada pela largura ou pela altura. */
+.fpim-emblema--caixa{container-type:size}
+.fpim-emblema--caixa .fpim-em-anim{left:50%;width:min(100cqw,calc(100cqh * var(--em-razao)));transform:translate(-50%,-50%)}
+.fpim-em-camada{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* Ramos: ±1,4° em torno da base de cada ramo, com fases desencontradas (movimento orgânico). */
+.fpim-em-folhas-esq{transform-origin:var(--em-fe-x) var(--em-fe-y);animation:fpim-em-ramo-esq 6.8s ease-in-out infinite}
+.fpim-em-folhas-dir{transform-origin:var(--em-fd-x) var(--em-fd-y);animation:fpim-em-ramo-dir 7.6s ease-in-out -2.1s infinite}
+@keyframes fpim-em-ramo-esq{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.4deg)}}
+@keyframes fpim-em-ramo-dir{0%,100%{transform:rotate(0)}50%{transform:rotate(1.4deg)}}
+/* Luzes: só onde há pixels do anel/estrela (máscaras), somadas com "screen". */
+.fpim-em-luz{position:absolute;inset:0;mix-blend-mode:screen;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+/* Brasão pintado na placa do hero (≥1280 px): sobreposição no mesmo retângulo da placa 1672×470. */
+.fpim-emblema--hero{position:absolute;display:block;left:calc(var(--em-placa-x) / 1672 * 100%);top:calc(var(--em-placa-y) / 470 * 100%);
+  width:calc(var(--em-placa-w) / 1672 * 100%);height:calc(var(--em-placa-h) / 470 * 100%);pointer-events:none}
+.fpim-emblema--hero .fpim-em-anim{top:0;width:100%;height:100%;transform:none}
+.fpim-emblema--hero .fpim-em-anel{-webkit-mask-image:url(../anim/hero-anel-mascara.png);mask-image:url(../anim/hero-anel-mascara.png)}
+.fpim-emblema--hero .fpim-em-estrela{-webkit-mask-image:url(../anim/hero-estrela-mascara.png);mask-image:url(../anim/hero-estrela-mascara.png)}
+.fpim-emblema--brasao .fpim-em-anel{-webkit-mask-image:url(../anim/brasao-anel-mascara.png);mask-image:url(../anim/brasao-anel-mascara.png)}
+.fpim-emblema--lockup .fpim-em-anel{-webkit-mask-image:url(../anim/lockup-anel-mascara.png);mask-image:url(../anim/lockup-anel-mascara.png)}
+.fpim-emblema--brasao .fpim-em-estrela{-webkit-mask-image:url(../anim/brasao-estrela-mascara.png);mask-image:url(../anim/brasao-estrela-mascara.png)}
+.fpim-emblema--lockup .fpim-em-estrela{-webkit-mask-image:url(../anim/lockup-estrela-mascara.png);mask-image:url(../anim/lockup-estrela-mascara.png)}
+/* Anel: um círculo com faixa de luz gira dentro de um quadro achatado e inclinado igual à
+   órbita original (elipse ajustada aos pixels) — a luz percorre o anel em volta da estrela. */
+.fpim-em-orbita{position:absolute;left:var(--em-anel-cx);top:var(--em-anel-cy);width:var(--em-anel-l);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--em-anel-incl)) scaleY(var(--em-anel-achat))}
+.fpim-em-giro{position:absolute;inset:-8%;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(150,230,255,0) 250deg,rgba(170,238,255,.55) 300deg,#f2fdff 334deg,rgba(150,230,255,.25) 346deg,transparent 352deg,
+                                     transparent 360deg);
+  animation:fpim-em-giro 18s linear infinite}
+.fpim-em-giro::after{content:"";position:absolute;inset:0;border-radius:50%;transform:rotate(180deg);
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(150,230,255,0) 300deg,rgba(150,230,255,.35) 336deg,transparent 350deg)}
+@keyframes fpim-em-giro{to{transform:rotate(360deg)}}
+/* Estrela: pulso suave de luminosidade (5,6 s) com halo proporcional; o contorno é o da máscara. */
+.fpim-em-estrela{background:radial-gradient(circle at var(--em-estrela-cx) var(--em-estrela-cy),#fff3d0 0,#ffd98a 14%,rgba(255,196,96,.7) 40%,rgba(230,170,80,.35) 80%);opacity:0;animation:fpim-em-pulso 5.6s ease-in-out infinite}
+.fpim-em-halo{position:absolute;left:var(--em-estrela-cx);top:var(--em-estrela-cy);width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,236,190,.55) 0,rgba(255,214,140,.22) 34%,transparent 66%);mix-blend-mode:screen;opacity:0;animation:fpim-em-halo 5.6s ease-in-out infinite}
+.fpim-emblema--lockup .fpim-em-halo{width:23%}
+@keyframes fpim-em-pulso{0%,100%{opacity:0}50%{opacity:.3}}
+@keyframes fpim-em-halo{0%,100%{opacity:.08}50%{opacity:.5}}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.fpim-mov-pausado) .fpim-em-anim{visibility:visible}
+  html:not(.fpim-mov-pausado) .fpim-emblema>.fpim-em-original{visibility:hidden}
+}
+html.fpim-aba-oculta .fpim-em-anim *{animation-play-state:paused}
+
+/* ==========================================================================
+   Céu do login e do pré-cadastro (partials/ceu_animado.php)
+   ========================================================================== */
+.fpim-ceu{position:absolute;inset:0;overflow:hidden;pointer-events:none;--cometa-duracao:10s;--cometa-cauda:240px;--cometa-y:30%;--cometa-queda:70px}
+/* Cintilação: só opacidade/brilho sobre a estrela existente (posição fixa, sem deslocamento). */
+.fpim-cintila{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+  background:radial-gradient(circle,#ffffff 0,rgba(214,242,255,.95) 18%,rgba(140,210,255,.35) 42%,transparent 70%);
+  opacity:.05;animation:fpim-cintilar 5s ease-in-out infinite alternate}
+@keyframes fpim-cintilar{0%,30%{opacity:.05}70%{opacity:.85}100%{opacity:.3}}
+/* Cometa: o trilho ocupa a largura do contêiner; transladá-lo 100% leva o núcleo da borda direita
+   (fora da tela) até além da esquerda, com velocidade constante. Só transform é animado. */
+.fpim-cometa-trilho{position:absolute;left:0;top:var(--cometa-y);width:100%;height:0;will-change:transform;
+  animation:fpim-cometa-trilho var(--cometa-duracao) linear infinite}
+@keyframes fpim-cometa-trilho{
+  from{transform:translate3d(calc(100% + 24px),0,0)}
+  to{transform:translate3d(calc(-1 * var(--cometa-cauda) - 48px),var(--cometa-queda),0)}}
+.fpim-cometa{position:absolute;left:0;top:0;width:var(--cometa-cauda);height:12px;margin-top:-6px;transform-origin:6px 50%;transform:rotate(-2.4deg)}
+.fpim-cometa-cauda{position:absolute;left:5px;top:50%;width:calc(var(--cometa-cauda) - 5px);height:5px;margin-top:-2.5px;border-radius:0 50% 50% 0 / 0 50% 50% 0;
+  background:linear-gradient(90deg,rgba(214,246,255,.92) 0,rgba(120,214,255,.55) 14%,rgba(90,160,255,.22) 45%,rgba(120,90,230,.06) 80%,transparent 100%);
+  filter:blur(1.2px)}
+.fpim-cometa-cauda::after{content:"";position:absolute;left:0;top:50%;width:55%;height:18px;margin-top:-9px;border-radius:50%;
+  background:radial-gradient(ellipse at 0 50%,rgba(140,220,255,.32),transparent 70%);filter:blur(3px)}
+.fpim-cometa-nucleo{position:absolute;left:0;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;
+  background:radial-gradient(circle,#fff 0,#e8fbff 30%,rgba(160,225,255,.65) 55%,transparent 72%);box-shadow:0 0 12px 3px rgba(150,220,255,.55)}
+@media (max-width:719.98px){.fpim-ceu{--cometa-cauda:140px;--cometa-y:16%;--cometa-queda:40px}.fpim-cometa-nucleo{width:9px;height:9px;margin-top:-4.5px}}
+html.fpim-mov-pausado .fpim-ceu *,html.fpim-aba-oculta .fpim-ceu *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.fpim-cometa-trilho{display:none}.fpim-cintila{animation:none;opacity:.25}}
+
+/* Pré-cadastro: o céu cobre a página (mesma origem do ladrilho de estrelas do <body>). */
+body.fpim-com-ceu{position:relative}
+body.fpim-com-ceu>.fpim-ceu{z-index:0}
+body.fpim-com-ceu>main,body.fpim-com-ceu>.rodape{position:relative;z-index:1}   /* .topo continua sticky (z-index 50) */
+/* Botão discreto de pausa nas páginas do Campus que não têm cena própria. */
+.fpim-mov-rodape{margin-left:12px;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(150,175,235,.45);background:rgba(8,14,40,.55);color:#cfdcff;font-size:13px;cursor:pointer}
+.fpim-mov-rodape:hover{border-color:var(--ciano)}
+.fpim-mov-rodape:focus-visible{outline:2px solid var(--ciano);outline-offset:2px}
+.fpim-mov-rodape[disabled]{opacity:.7;cursor:default}
+/* Login: faixa entre o subtítulo e os cards (o cometa nunca passa por cima de campos ou textos). */
+.login-cosmos .fpim-ceu{--cometa-y:35.5%;--cometa-queda:34px}
+@media (max-width:719.98px){.login-cosmos .fpim-ceu{--cometa-y:24%;--cometa-queda:28px}}

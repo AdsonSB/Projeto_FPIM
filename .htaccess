@@ -1,0 +1,6 @@
+# Raiz do projeto no XAMPP (htdocs/fpim): só public/ e o redirecionamento da raiz são acessíveis.
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !/public/
+RewriteRule !^(index\.php)?$ - [F]

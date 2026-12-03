@@ -1,0 +1,103 @@
+/* FPIM | Portal de Acesso — reprodução da composição aprovada.
+   A arte oficial do hero NÃO é modificada. O CSS controla apenas o recorte,
+   o posicionamento e os efeitos sobrepostos, sem redesenhar a Terra/estação.
+   Movimento: (1) tecido somente nos cards, (2) shader orbital já existente,
+   (3) estrelas com alteração exclusiva de opacidade, SEM deslocamento. */
+.rota-login #principal.painel-main{max-width:none;padding:0;min-height:calc(100vh - 118px)}
+.rota-login .topo{background:rgba(4,10,31,.92)}
+.rota-login .rodape{position:relative;z-index:1;padding:15px 20px;background:rgba(3,9,31,.75)}
+.login-portal{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 118px);background:
+ radial-gradient(ellipse 50% 32% at 53% 28%,rgba(37,72,160,.26),transparent),
+ radial-gradient(ellipse 42% 42% at 96% 70%,rgba(54,20,114,.24),transparent),
+ linear-gradient(180deg,#07122c 0%,#050b25 70%,#03091e 100%)}
+.login-portal::before{content:"";position:absolute;inset:0;pointer-events:none;background:url('../img/estrelas.png') repeat;background-size:600px 600px;opacity:.68;z-index:-2}
+.login-cosmos{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.login-cosmos .cena{position:absolute;overflow:hidden;pointer-events:none}
+.login-cosmos .cena canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s ease}
+.login-cosmos .cena.pronta canvas{opacity:1}
+/* Mesmas imagens oficiais e mesmas janelas WebGL do hero existente. */
+.login-terra{width:min(780px,64vw);height:355px;left:-5px;top:4px;opacity:.96;
+ background:url('../img/hero-cena.jpg') left 14%/210% auto no-repeat;
+
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 17%,transparent 27%),linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 0%,#000 17%,transparent 27%),linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);mask-composite:intersect}
+.login-estacao{width:min(620px,43vw);height:275px;right:-12px;top:-8px;
+ background:url('../img/hero-cena-mobile.jpg') 69.4% 25.4%/207.7% 135% no-repeat;
+
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 20%,#000 86%,transparent),linear-gradient(180deg,transparent 0%,#000 14%,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 20%,#000 86%,transparent),linear-gradient(180deg,transparent 0%,#000 14%,#000 70%,transparent 100%);mask-composite:intersect}
+.login-portal-inner{position:relative;margin:0 auto;max-width:1540px;padding:14px 44px 48px}
+.login-identidade{display:flex;align-items:center;justify-content:center;gap:18px;min-height:148px;position:relative;z-index:1}
+.login-identidade .login-identidade-brasao{width:125px;height:113px;filter:drop-shadow(0 0 14px rgba(63,143,240,.24))}
+.login-identidade>div{display:flex;flex-direction:column;gap:0;align-items:flex-start}
+.login-identidade strong{font-family:var(--fonte-inst);font-size:clamp(47px,5.2vw,73px);letter-spacing:.03em;line-height:.98;font-weight:600;color:#f6f8ff;text-shadow:0 0 16px rgba(146,184,255,.28)}
+.login-identidade span{font-family:var(--fonte-inst);font-size:13px;letter-spacing:.022em;line-height:1.22;color:#fff;margin-top:4px}
+.login-introducao{text-align:center;position:relative;z-index:1;margin:0 auto 28px}
+.login-sobretitulo{text-transform:uppercase;font-family:var(--fonte-inst);font-weight:600;font-size:18px;letter-spacing:.24em;color:#50d6ff;margin:0 0 5px!important;display:flex;align-items:center;justify-content:center;gap:20px}
+.login-sobretitulo::before,.login-sobretitulo::after{content:"";height:1px;width:140px;background:linear-gradient(90deg,transparent,rgba(75,189,255,.42))}
+.login-sobretitulo::after{transform:rotate(180deg)}
+.login-introducao h1{font-family:var(--fonte-inst);font-size:clamp(29px,3vw,48px);line-height:1.14;font-weight:600;margin:0;color:#f4f6ff;letter-spacing:.003em}
+.login-introducao>p:last-child{font-size:clamp(15px,1.22vw,19px);color:#e1e8ff;margin:9px auto 0}
+.login-escolhas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3.6vw,60px);max-width:1400px;margin:30px auto 0}
+.login-card{--cor-login:#4ecaff;--cor-borda:#70cbff;position:relative;isolation:isolate;overflow:hidden;border:1.5px solid var(--cor-borda);min-height:445px;border-radius:22px;padding:29px 34px 22px;background:linear-gradient(150deg,rgba(10,31,75,.87),rgba(4,14,45,.94) 66%);box-shadow:inset 0 0 20px rgba(59,159,255,.14),0 0 16px rgba(41,142,255,.36),0 24px 46px rgba(0,0,0,.32)}
+.login-card::after{content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 10px rgba(64,167,255,.12);z-index:4}
+.login-card-institucional{--cor-login:#c097ff;--cor-borda:#b990ff;background:linear-gradient(145deg,rgba(39,18,92,.9),rgba(6,12,45,.94) 65%);box-shadow:inset 0 0 22px rgba(176,93,255,.16),0 0 16px rgba(149,69,255,.36),0 24px 46px rgba(0,0,0,.32)}
+/* Camada do tecido: preenche o card e nunca o ultrapassa (overflow do card). */
+.login-tecido{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.login-card-interior{position:relative;z-index:2;max-width:390px;margin:0 0 0 auto}
+.login-card-institucional .login-card-interior{margin:0 auto 0 4px}
+.login-cab-icone{height:46px;color:#80deff}
+.login-cab-icone svg{height:44px;width:52px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px currentColor)}
+.login-card-institucional .login-cab-icone{color:#f5cf75}
+.login-card h2{font-family:var(--fonte-inst);font-size:clamp(22px,2vw,31px);line-height:1.22;color:#fff;margin:8px 0 2px}
+.login-card-sub{font-size:15.5px;color:#e4e8fa;margin:0 0 20px!important}
+.login-card-form{display:grid;gap:14px}
+.login-entrada{display:flex;align-items:center;gap:12px;width:100%;height:47px;padding:0 13px;border:1px solid rgba(101,168,255,.68);border-radius:12px;background:rgba(3,13,40,.73);box-shadow:inset 0 0 12px rgba(17,78,150,.15),0 0 6px rgba(60,134,232,.14)}
+.login-entrada:focus-within{border-color:#9cdbff;box-shadow:0 0 0 2px rgba(83,197,255,.28)}
+.login-campo-icone,.login-ver-senha svg{height:22px;width:22px;flex:none;fill:none;stroke:#e5edff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.login-entrada input{min-width:0;flex:1;border:0;outline:0;box-shadow:none!important;background:transparent;height:100%;padding:0;color:#fff;font-size:15px}
+.login-entrada input::placeholder{color:#bdc6e0;opacity:1}
+.login-ver-senha{display:grid;place-items:center;padding:5px;border:0;background:none;color:#e9eeff;border-radius:7px}
+.login-entrar{width:100%;height:47px;border:1px solid #d6b6ff;border-radius:11px;color:#fff;font-weight:700;font-size:15px;background:linear-gradient(180deg,#9748ff,#5c17de);box-shadow:0 0 15px rgba(137,62,255,.62),inset 0 1px 0 rgba(255,255,255,.36);display:flex;align-items:center;justify-content:center;gap:13px;margin-top:8px;transition:filter .2s ease,box-shadow .2s ease}
+.login-entrar span{font-size:27px;font-weight:400;line-height:.75}
+.login-entrar:hover{filter:brightness(1.14);box-shadow:0 0 21px rgba(137,62,255,.75)}
+.login-card-links{display:flex;gap:15px;justify-content:center;align-items:center;margin:26px -5px 0;padding:18px 0 0;border-top:1px solid rgba(96,151,239,.16);font-size:13.5px;color:#e3eaff}
+.login-card-links>div:not(.login-link-separador){line-height:1.4}
+.login-card-links a,.login-ajuda u{display:block;color:#66e3ff;text-decoration:underline;text-underline-offset:2px;font-weight:600;white-space:normal}
+.login-link-separador{width:1px;height:22px;background:rgba(169,185,238,.46);flex:none}
+.login-ajuda{position:relative;flex:1}
+.login-ajuda summary{list-style:none;cursor:pointer;color:#e3eaff;outline-offset:4px}
+.login-ajuda summary::-webkit-details-marker{display:none}
+.login-ajuda summary:hover{color:#7be4ff}
+.login-ajuda p{position:absolute;bottom:calc(100% + 10px);left:0;min-width:220px;width:min(310px,75vw);padding:12px;border:1px solid var(--cor-borda);border-radius:9px;background:rgba(4,13,43,.98);box-shadow:0 14px 35px rgba(0,0,0,.6);color:#fff;font-size:13px;z-index:5}
+.login-ajuda-inst summary{line-height:1.42}
+.login-ajuda-inst summary u{margin-top:2px}
+@media(min-width:1600px){.login-portal-inner{padding-top:12px}.login-escolhas{margin-top:30px}}
+@media(max-width:1180px){.login-portal-inner{padding:22px 22px 40px}.login-identidade{min-height:128px}.login-escolhas{gap:24px}.login-card{padding:25px 21px 20px}.login-card-interior,.login-card-institucional .login-card-interior{max-width:none;margin:0 0 0 48px}.login-cab-icone{height:43px}.login-card h2{font-size:23px}}
+@media(max-width:800px){.login-escolhas{grid-template-columns:1fr;max-width:550px}.login-card{min-height:0}.login-identidade{min-height:100px}.login-identidade .login-identidade-brasao{width:84px;height:78px}.login-identidade strong{font-size:43px}.login-identidade span{font-size:10px}.login-cosmos .login-estacao{width:55vw;height:220px;top:10px}.login-terra{width:65vw;height:270px}.login-card-interior,.login-card-institucional .login-card-interior{margin:0 0 0 75px}}
+@media(max-width:520px){.login-portal-inner{padding:12px 14px 32px}.login-introducao{margin:4px 0 15px}.login-sobretitulo{font-size:12px;gap:7px}.login-sobretitulo::before,.login-sobretitulo::after{width:35px}.login-introducao h1{font-size:31px}.login-introducao>p:last-child{font-size:14px}.login-escolhas{margin:23px auto 0;gap:22px}.login-card{padding:22px 17px 18px;border-radius:18px}.login-card-interior,.login-card-institucional .login-card-interior{margin:0 0 0 28px}.login-card h2{font-size:21px}.login-card-sub{font-size:13px}.login-card-links{gap:8px;font-size:11px;margin-top:17px}.login-ajuda p{min-width:190px}.login-estacao{display:none}.login-terra{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.login-cosmos .cena canvas{display:none}}
+
+/* ---------- Bandeiras: tecido em SVG (dobras com SMIL, app/Views/auth/_bandeira.php), só dentro do card ---------- */
+.bandeira{position:absolute;inset:0;width:100%;height:100%;display:block}
+.login-card-cadete .bandeira{-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,rgba(0,0,0,.35) 58%,transparent 86%);mask-image:linear-gradient(90deg,#000 0%,#000 30%,rgba(0,0,0,.35) 58%,transparent 86%)}
+.login-card-institucional .bandeira{-webkit-mask-image:linear-gradient(270deg,#000 0%,#000 30%,rgba(0,0,0,.35) 60%,transparent 88%);mask-image:linear-gradient(270deg,#000 0%,#000 30%,rgba(0,0,0,.35) 60%,transparent 88%)}
+.bandeira image{opacity:.8;filter:drop-shadow(0 0 10px rgba(80,170,255,.45))}
+.login-card-institucional .bandeira image{filter:sepia(.75) saturate(1.6) brightness(1.05) drop-shadow(0 0 10px rgba(240,177,68,.35))}
+/* Marte: decoração em CSS (gradientes), sem recortar nem alterar hero-cena.jpg — no recorte da placa
+   o planeta fica sob um painel desfocado e mostraria bordas retas. Estático: nada global se move. */
+.login-marte{position:absolute;right:-150px;top:250px;width:300px;height:300px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 30% 38%,#e88a52 0%,#c5582f 34%,#7c2c1c 62%,#2a0f10 86%),#5a2014;
+ box-shadow:-6px -2px 22px rgba(255,150,90,.55),inset 14px 6px 26px rgba(255,190,140,.35),inset -40px -20px 60px rgba(10,4,20,.8);opacity:.92}
+.login-marte::after{content:"";position:absolute;inset:0;border-radius:50%;
+ background:radial-gradient(ellipse 30% 12% at 40% 55%,rgba(60,20,12,.45),transparent 70%),radial-gradient(ellipse 18% 9% at 60% 30%,rgba(255,200,150,.18),transparent 70%)}
+/* ---------- Links do rodapé dos cards e botão de pausa ---------- */
+.login-link-ic{width:22px;height:22px;flex:none;fill:none;stroke:#e5edff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;margin-right:8px}
+.login-ajuda summary{display:flex;align-items:center}
+.login-link-com-ic{display:flex;align-items:center;gap:0}
+@media(max-width:800px){.login-marte{display:none}}
+.login-mov-btn{position:absolute;right:20px;top:14px;z-index:3;min-height:36px}
+@media(max-width:520px){.login-mov-btn{position:static;margin:0 0 6px auto;display:flex}}
+
+.login-ajuda summary,.login-link-com-ic span{white-space:nowrap}
+.login-link-com-ic span u,.login-link-com-ic span a{white-space:normal}
+@media(min-width:1100px){.login-link-com-ic span u,.login-link-com-ic span a{white-space:nowrap}}
+@media(max-width:800px){.bandeira-brasao{display:none}}

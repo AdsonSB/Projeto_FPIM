@@ -1,0 +1,95 @@
+{
+  "brasao": {
+    "folhas_esq": {
+      "px": 40.341,
+      "py": 84.202
+    },
+    "folhas_dir": {
+      "px": 61.718,
+      "py": 84.264
+    },
+    "anel": {
+      "cx": 45.027,
+      "cy": 49.16,
+      "largura": 82.792,
+      "achatamento": 0.4171,
+      "inclinacao": -25.69
+    },
+    "estrela": {
+      "cx": 50.897,
+      "cy": 47.727
+    },
+    "proporcao": "223 / 198",
+    "pixels": {
+      "anel": 2164,
+      "estrela": 2175,
+      "folhas_esq": 633,
+      "folhas_dir": 482
+    },
+    "sha256_original": "8e4c2722f94e16215e7c8cb1ca4354575c98a6dd6af64a4655537322ddae596c"
+  },
+  "lockup": {
+    "folhas_esq": {
+      "px": 19.991,
+      "py": 84.202
+    },
+    "folhas_dir": {
+      "px": 30.585,
+      "py": 84.264
+    },
+    "anel": {
+      "cx": 22.301,
+      "cy": 49.147,
+      "largura": 41.002,
+      "achatamento": 0.4176,
+      "inclinacao": -25.75
+    },
+    "estrela": {
+      "cx": 25.222,
+      "cy": 47.727
+    },
+    "proporcao": "450 / 198",
+    "pixels": {
+      "anel": 2152,
+      "estrela": 2174,
+      "folhas_esq": 633,
+      "folhas_dir": 482
+    },
+    "sha256_original": "e0a586966cdebbe9d3f6d194b88e292372ef24ade350e53e82c158b1001f3f98"
+  },
+  "hero": {
+    "recorte_placa": {
+      "x": 118,
+      "y": 61,
+      "w": 211,
+      "h": 193
+    },
+    "folhas_esq": {
+      "px": 42.49,
+      "py": 83.479
+    },
+    "folhas_dir": {
+      "px": 63.123,
+      "py": 83.987
+    },
+    "anel": {
+      "cx": 44.638,
+      "cy": 46.795,
+      "largura": 86.745,
+      "achatamento": 0.4854,
+      "inclinacao": -25.74
+    },
+    "estrela": {
+      "cx": 52.607,
+      "cy": 46.114
+    },
+    "proporcao": "211 / 193",
+    "pixels": {
+      "anel": 2268,
+      "estrela": 1990,
+      "folhas_esq": 671,
+      "folhas_dir": 525
+    },
+    "escala": 1.005
+  }
+}

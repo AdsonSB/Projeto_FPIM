@@ -1,0 +1,5 @@
+<header class="cab-pag"><p class="sobre">Meu painel · Corpo Docente · FPIM</p><h1>Painel docente — <?=e(explode(' ',$u['nome_completo'])[0])?></h1>
+<p class="lead">Lance notas e frequências somente nas disciplinas atribuídas ao seu perfil pela secretaria.</p></header>
+<div class="stats"><div><strong><?= (int)$turmas ?></strong><span>Matrículas atribuídas a você</span></div><div><strong>8,0</strong><span>Média mínima institucional</span></div><div><strong>85%</strong><span>Frequência mínima institucional</span></div></div>
+<div class="grade g2"><section class="card"><h2>Meu diário acadêmico</h2><p>Consulte os alunos de suas disciplinas, registre avaliações e frequência e preserve o histórico.</p><a class="cta cta-pri" href="<?=e(url('academico'))?>">Abrir diário</a></section>
+<section class="card"><h2>Calendário acadêmico</h2><p>Consulte provas, aulas, prazos e eventos publicados pela secretaria.</p><a class="cta cta-sec" href="<?=e(url('agenda'))?>">Consultar agenda</a></section></div>
